@@ -2,14 +2,14 @@
 
 **Project:** StudyFlow
 **Milestone:** 3 — Deployment, CI/CD, and Final Release
-**Last Updated:** November 28, 2026
+**Last Updated:** November 29, 2026
 **Owner:** StudyFlow Development Team
 
 ## 1. Purpose
 
 This risk register identifies technical and operational risks that may affect StudyFlow's deployment, reliability, security, and final release. It records observed issues, mitigation actions, remaining work, and current risk status.
 
-Likelihood and impact are assessed qualitatively as Low, Medium, or High. Risk status reflects the project's progress as of November 28, 2026.
+Likelihood and impact are assessed qualitatively as Low, Medium, or High. Risk status reflects the project's progress as of November 29, 2026.
 
 ## 2. Risk Register
 
@@ -17,7 +17,7 @@ Likelihood and impact are assessed qualitatively as Low, Medium, or High. Risk s
 |---|---|---|---|---|---|
 | R-01 | Render free PostgreSQL expiration may make the deployed application unavailable. | High | High | The free database is scheduled to expire on December 25, 2026. Complete the final demonstration before expiration and plan for database renewal or migration if continued hosting is required. | Open |
 | R-02 | Database data may be lost if backups are unavailable or cannot be restored. | Medium | High | Created a PostgreSQL custom-format backup using `pg_dump` and successfully restored it to an isolated PostgreSQL 18.7 Docker database. Verified the restored tables, constraints, and record counts. Continue taking secure backups and periodically testing restoration. | Mitigated / Monitoring |
-| R-03 | Deployment may fail or publish code that has not passed automated checks. | Medium | High | Use GitHub Actions to run backend tests, lint, coverage, and frontend build checks. Trigger Render deployment only after successful CI on `main`. Align both Render services with `main` and verify the complete CD process. | In Progress |
+| R-03 | Deployment may fail or publish code that has not passed automated checks. | Medium | High | GitHub Actions triggers Render deployments only after successful CI on `main`. On November 29, 2026, the CD workflow successfully triggered both Render services. The backend and frontend reached Live status using commit `430b944`. Post-deployment health, login, and Dashboard checks passed. Continue monitoring future deployments. | Mitigated / Monitoring |
 | R-04 | Changes may be merged without required CI results or independent review. | Medium | High | Configure GitHub branch protection to require successful CI checks and one reviewer approval. Test that failing checks block merging and that an approved, passing PR can be merged. | Open |
 | R-05 | Vulnerabilities in development dependencies may affect local development or future builds. | Medium | Medium | Review npm audit reports, avoid unnecessary breaking upgrades, and track dependency updates. On November 28, both frontend and backend production-dependency audits reported zero known vulnerabilities, while development-dependency findings remained. | Monitoring |
 | R-06 | Incorrect environment variables, CORS settings, or API URLs may prevent frontend–backend communication. | Medium | High | Store secrets in Render and GitHub settings, configure the production API URL, and validate registration, login, course management, and task management through the public site. | Mitigated |
@@ -45,21 +45,26 @@ The following activities were completed during Milestone 3:
 - Successfully restored the backup to an isolated PostgreSQL 18.7 Docker database.
 - Confirmed that the restored database contained all three application tables and that record counts matched the expected test data: 1 user, 0 courses, and 0 academic tasks.
 - Removed the temporary restore container after verification while retaining the original backup file outside the Git repository.
+- On November 29, 2026, verified the GitHub Actions CD workflow successfully triggered both Render deployment hooks after successful CI on `main`.
+- Confirmed that the production backend and frontend reached Live status using the same commit (`430b944`) from `main`.
+- Verified the deployed backend health endpoint, frontend login, and authenticated Dashboard after automated deployment.
+- Configured GitHub Branch Protection to require Pull Requests and successful Backend Tests and Frontend Build checks before merging into `main`.
+- Verified merge blocking through PR #74: Backend Tests passed, Frontend Build failed due to an intentionally introduced ESLint error, and GitHub disabled the Merge button.
+- Closed PR #74 without merging and deleted the temporary test branches.
 
-
-These checks demonstrate that the core hosted application is operational and that the database backup can be restored successfully. Branch-protection verification and validation of the complete automated deployment pipeline are still pending.
+These checks demonstrate that the core hosted application is operational, the database backup can be restored successfully, the automated CD pipeline deploys the application, and required CI checks prevent merging failing changes into `main`. Mandatory reviewer approval remains a planned final-release configuration step.
 
 ## 4. Remaining Mitigation Actions
 
 Before the final release, the team should:
 
-1. Merge the reviewed production deployment configuration and CD workflow.
-2. Align Render's backend and frontend deployment branches with `main`.
-3. Verify that successful CI triggers the intended Render deployments.
-4. Configure and test required GitHub branch protection rules.
-5. Document the verified backup and restore commands for future maintenance and repeat the procedure periodically.
-6. Record unresolved development-dependency vulnerabilities and future maintenance recommendations.
-7. Recheck the public application after the final deployment.
+1. Enable the requirement for one reviewer approval in GitHub Branch Protection and verify that the rule is applied correctly.
+2. Preserve the verified PostgreSQL backup and document the backup and restoration procedure for future maintenance.
+3. Continue monitoring development-dependency vulnerabilities and document future maintenance recommendations.
+4. Perform final regression checks on the publicly deployed application after the last release-related changes.
+5. Confirm that the README, TA verification guide, and changelog match the final application.
+6. Create the `milestone-3` and `v1.0` Git tags and publish the GitHub v1.0 Release.
+7. Verify the final public application URL and record the exact released commit.
 
 ## 5. Maintenance and Review
 
