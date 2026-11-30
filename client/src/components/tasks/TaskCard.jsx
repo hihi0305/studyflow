@@ -87,6 +87,7 @@ export function TaskCard({ task, onEdit, onDelete }) {
     return isNaN(date.getTime())
       ? dateStr
       : date.toLocaleDateString("en-US", {
+          timeZone: "UTC",
           month: "short",
           day: "numeric",
           year: "numeric",
