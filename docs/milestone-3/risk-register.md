@@ -18,7 +18,7 @@ Likelihood and impact are assessed qualitatively as Low, Medium, or High. Risk s
 | R-01 | Render free PostgreSQL expiration may make the deployed application unavailable. | High | High | The free database is scheduled to expire on December 25, 2026. Complete the final demonstration before expiration and plan for database renewal or migration if continued hosting is required. | Open |
 | R-02 | Database data may be lost if backups are unavailable or cannot be restored. | Medium | High | Created a PostgreSQL custom-format backup using `pg_dump` and successfully restored it to an isolated PostgreSQL 18.7 Docker database. Verified the restored tables, constraints, and record counts. Continue taking secure backups and periodically testing restoration. | Mitigated / Monitoring |
 | R-03 | Deployment may fail or publish code that has not passed automated checks. | Medium | High | GitHub Actions triggers Render deployments only after successful CI on `main`. On November 29, 2026, the CD workflow successfully triggered both Render services. The backend and frontend reached Live status using commit `430b944`. Post-deployment health, login, and Dashboard checks passed. Continue monitoring future deployments. | Mitigated / Monitoring |
-| R-04 | Changes may be merged without required CI results or independent review. | Medium | High | Configure GitHub branch protection to require successful CI checks and one reviewer approval. Test that failing checks block merging and that an approved, passing PR can be merged. | Open |
+| R-04 | Changes may be merged without required CI results or independent review. | Medium | High | GitHub Branch Protection requires Pull Requests, successful Backend Tests and Frontend Build checks, and one reviewer approval before merging into `main`. PR #74 verified that a deliberately failing required check blocks merging. Subsequent approved Pull Requests with passing checks were successfully merged. | Mitigated / Monitoring |
 | R-05 | Vulnerabilities in development dependencies may affect local development or future builds. | Medium | Medium | Review npm audit reports, avoid unnecessary breaking upgrades, and track dependency updates. On November 28, both frontend and backend production-dependency audits reported zero known vulnerabilities, while development-dependency findings remained. | Monitoring |
 | R-06 | Incorrect environment variables, CORS settings, or API URLs may prevent frontend–backend communication. | Medium | High | Store secrets in Render and GitHub settings, configure the production API URL, and validate registration, login, course management, and task management through the public site. | Mitigated |
 | R-07 | Client-side routes may return Not Found when accessed directly. | Medium | Medium | Configure the Render Static Site rewrite rule from `/*` to `/index.html`. Verify that direct access to protected routes redirects unauthenticated users to login. | Mitigated |
@@ -52,19 +52,27 @@ The following activities were completed during Milestone 3:
 - Verified merge blocking through PR #74: Backend Tests passed, Frontend Build failed due to an intentionally introduced ESLint error, and GitHub disabled the Merge button.
 - Closed PR #74 without merging and deleted the temporary test branches.
 
-These checks demonstrate that the core hosted application is operational, the database backup can be restored successfully, the automated CD pipeline deploys the application, and required CI checks prevent merging failing changes into `main`. Mandatory reviewer approval remains a planned final-release configuration step.
+These checks demonstrate that the core hosted application is operational, the database backup can be restored successfully, the automated CD pipeline deploys the application, and required CI checks prevent merging failing changes into `main`. GitHub Branch Protection also requires one reviewer approval, and approved Pull Requests with passing required checks have been successfully merged.
 
-## 4. Remaining Mitigation Actions
+## 4. Final Release Status and Remaining Maintenance Actions
 
-Before the final release, the team should:
+The following Milestone 3 release activities were completed on November 29, 2026:
 
-1. Enable the requirement for one reviewer approval in GitHub Branch Protection and verify that the rule is applied correctly.
-2. Preserve the verified PostgreSQL backup and document the backup and restoration procedure for future maintenance.
-3. Continue monitoring development-dependency vulnerabilities and document future maintenance recommendations.
-4. Perform final regression checks on the publicly deployed application after the last release-related changes.
-5. Confirm that the README, TA verification guide, and changelog match the final application.
-6. Create the `milestone-3` and `v1.0` Git tags and publish the GitHub v1.0 Release.
-7. Verify the final public application URL and record the exact released commit.
+1. Configured GitHub Branch Protection with required CI checks and one reviewer approval.
+2. Verified CI merge-blocking enforcement through PR #74.
+3. Verified that approved Pull Requests with passing CI checks can be merged.
+4. Completed final regression and deployment verification of the public application.
+5. Published the `milestone-3` and v1.0 Git tags at commit `44d0015`.
+6. Published the GitHub v1.0 Release.
+7. Updated the README and Windows TA Verification Guide with final deployment and release information.
+
+The following maintenance actions remain relevant after the release:
+
+1. Renew or migrate the Render PostgreSQL database before its scheduled expiration on December 25, 2026, if continued hosting is required.
+2. Preserve the verified database backup, take future secure backups, and periodically test restoration.
+3. Monitor development-dependency vulnerabilities and apply appropriate updates.
+4. Monitor future CI/CD executions and deployed application health.
+5. Review this risk register whenever deployment configuration, dependencies, or operational conditions change.
 
 ## 5. Maintenance and Review
 
