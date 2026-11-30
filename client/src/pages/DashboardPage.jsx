@@ -178,7 +178,9 @@ export function DashboardPage() {
                       <p className="text-base font-semibold text-gray-900">{task.title}</p>
                       {task.dueDate && (
                         <p className="text-xs text-gray-500">
-                          Due: {new Date(task.dueDate).toLocaleDateString()}
+                          Due: {new Date(task.dueDate).toLocaleDateString("en-US", {
+                            timeZone: "UTC",
+						  })}
                         </p>
                       )}
                     </div>
