@@ -17,8 +17,8 @@ All notable changes to StudyFlow are documented in this file.
 - Deployed the React frontend, Express backend, and PostgreSQL 18 database to Render.
 - Configured the frontend production API URL and backend CORS support for public hosting.
 - Configured a Render Static Site rewrite rule to support direct navigation to React Router routes.
-- Added a GitHub Actions continuous deployment workflow to trigger Render deployments after successful CI on `main` (pending PR merge and end-to-end verification).
-- Added a Milestone 3 Risk Register covering deployment, security, database reliability, and maintenance risks (pending PR merge).
+- Added and verified a GitHub Actions continuous deployment workflow that triggers Render backend and frontend deployments after successful CI on `main` (PR #70).
+- Added and updated the Milestone 3 Risk Register covering deployment, security, database reliability, and maintenance risks (PRs #72 and #75).
 
 ### Changed
 
@@ -37,6 +37,8 @@ All notable changes to StudyFlow are documented in this file.
 - Verified the Docker Compose environment with frontend, backend, and PostgreSQL services.
 - Verified API health checks, database initialization, and data persistence across container recreation.
 - Verified GitHub Actions **Backend Tests** and **Frontend Build** jobs successfully.
+- Configured GitHub Branch Protection to require passing Backend Tests and Frontend Build checks before merging into `main`.
+- Verified CI merge blocking through PR #74: an intentionally failing frontend ESLint check prevented merging, and the test PR was closed without merging.
 - Verified the backend regression suite with 17 passing tests and zero failures.
 - Increased Dashboard source-file line coverage from 20.63% to 90.48% through additional integration testing.
 - Completed six Course-management and nine Academic Task frontend regression checks successfully.
@@ -48,6 +50,9 @@ All notable changes to StudyFlow are documented in this file.
 - Confirmed zero known vulnerabilities in frontend and backend production dependencies using `npm audit --omit=dev`.
 - Created a PostgreSQL backup and successfully restored it to an isolated PostgreSQL 18.7 Docker database.
 - Verified the restored database schema, constraints, and record counts.
+- Verified the GitHub Actions CD pipeline successfully triggered Render backend and frontend deployments after passing CI on `main` (November 29, 2026).
+- Confirmed that both Render services reached Live status using the same `main` branch commit (`430b944`).
+- Completed post-deployment verification of the backend health endpoint, frontend login, and authenticated Dashboard.
 
 ### Documentation
 
@@ -57,14 +62,12 @@ All notable changes to StudyFlow are documented in this file.
 
 ### Remaining Milestone 3 Work
 
-- Complete PR reviews and merge the production deployment configuration, CD workflow, and final documentation.
-- Align Render frontend and backend deployment branches with `main`.
-- Verify that successful GitHub Actions CI triggers Render deployments.
-- Configure and verify required CI status checks and Pull Request review protection.
-- Collect final deployment metrics and regression evidence.
-- Finalize README, TA verification instructions, and demonstration evidence.
-- Create the `milestone-3` tag and `v1.0` GitHub Release.
-- Complete the final paper, demonstration, and contribution statements.
+- Enable and verify the requirement for one reviewer approval before the final release.
+- Perform final regression testing and confirm public deployment availability.
+- Review the README, TA verification guide, and release documentation for consistency.
+- Finalize deployment metrics and supporting technical evidence in the project report.
+- Complete the final paper, demonstration preparation, and contribution statements.
+- Create the `milestone-3` and `v1.0` Git tags and publish the GitHub v1.0 Release.
 
 ## Milestone 2
 
