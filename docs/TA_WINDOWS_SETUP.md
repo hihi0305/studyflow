@@ -19,6 +19,26 @@ The application consists of:
 - Node.js / Express backend
 - PostgreSQL database
 
+## Final Release and Public Deployment
+
+StudyFlow Milestone 3 was completed and released on November 29, 2026.
+
+- **Public Application:** https://studyflow-nhpt.onrender.com
+- **Backend Health Check:** https://studyflow-api-m8ij.onrender.com/api/health
+- **GitHub Repository:** https://github.com/hihi0305/studyflow
+- **GitHub Release:** https://github.com/hihi0305/studyflow/releases/tag/v1.0
+- **Release Tags:** `milestone-3`, `v1.0`
+- **Verified v1.0 Source Commit:** `44d0015`
+
+The application is deployed on Render with a React Static Site, Express Web Service, and PostgreSQL 18 database.
+
+GitHub Actions performs automated CI validation and triggers Render deployments following successful CI execution for pushes to `main`. Branch Protection requires passing Backend Tests and Frontend Build checks and one reviewer approval.
+
+For public verification, register a new account and follow the workflow documented in Section 11 of this guide. No seed script or shared demonstration account is required.
+
+**Known Limitations:** Render free services may experience startup delays after inactivity. The free PostgreSQL database is scheduled to expire on December 25, 2026.
+
+**Version Note:** The `v1.0` tag identifies commit `44d0015`. Later documentation updates on `main` do not change the tagged release.
 
 ## Docker Quick Start (Recommended for Milestone 3)
 
