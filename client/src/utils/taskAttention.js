@@ -7,13 +7,19 @@ export function calculateTaskAttention(task, referenceDate = new Date()) {
   
     // 1. Due-date score
     const rawDate = task.dueDate || task.due_date;
-    const dueDate = new Date(rawDate);
+    const dateOnly = typeof rawDate === "string" ? rawDate.slice(0, 10) : "";
+    const dueDate = new Date(`${dateOnly}T00:00:00Z`);
   
     if (!Number.isNaN(dueDate.getTime())) {
       const now = referenceDate;
   
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const due = new Date(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate());
+      const today = Date.UTC(
+	    now.getFullYear(),
+		now.getMonth(),
+		now.getDate()
+	  );
+
+      const due = dueDate.getTime();
   
       const millisecondsPerDay = 1000 * 60 * 60 * 24;
       const daysUntilDue = Math.ceil((due - today) / millisecondsPerDay);
