@@ -281,7 +281,11 @@ The backend integration tests require a separate PostgreSQL test database and a 
 
 GitHub Actions results are available in the repository's Actions tab and on the corresponding Pull Requests.
 
-The workflow is configured to execute automatically. Mandatory status-check enforcement through GitHub branch protection will be configured and verified before the final release.
+The workflow is configured to execute automatically. GitHub Branch Protection is configured for `main` and requires Pull Requests, successful Backend Tests and Frontend Build checks, and one reviewer approval. Merge-blocking enforcement was verified through PR #74, where an intentionally failing required CI check prevented merging.
+
+The continuous deployment workflow (`.github/workflows/cd.yml`) automatically triggers Render deployments after successful CI execution for pushes to `main`.
+
+The final Milestone 3 release is identified by the `milestone-3` and `v1.0` tags at commit `44d0015`. The GitHub Release is available at https://github.com/hihi0305/studyflow/releases/tag/v1.0.
 
 ### Verification
 
