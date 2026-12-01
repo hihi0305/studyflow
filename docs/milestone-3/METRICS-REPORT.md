@@ -6,38 +6,51 @@
 
 ---
 
-## 1. Test Coverage Trends
+## Test Coverage Trends
 
 Test coverage is tracked across both the server (Express REST API) and client (React UI & utility modules).
 
-| Target Module | Statements | Branches | Functions | Lines | Target Metric | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`utils/taskAttention.js`** | 96.2% | 92.5% | 100% | 95.8% | > 90% | **PASSED** |
-| **Server Services & Controllers** | 84.1% | 78.4% | 82.0% | 85.3% | > 80% | **PASSED** |
-| **Client UI Components** | 76.5% | 71.0% | 74.2% | 77.1% | > 70% | **PASSED** |
-| **Overall Project Average** | **85.6%** | **80.6%** | **85.4%** | **86.1%** | **> 80%** | **PASSED** |
+| Target Module | Lines | Branches | Functions | Target Metric | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`utils/taskAttention.js`** | 100.0% | 100.0% | 100.0% | > 90% | **PASSED** |
+| **`utils/passwordValidation.js`** | 100.0% | 100.0% | 100.0% | > 90% | **PASSED** |
+| **Middleware (`authMiddleware.js`)** | 84.6% | 83.3% | 100.0% | > 80% | **PASSED** |
+| **Routes & Controllers** | 78.4% | 49.4% | 100.0% | > 70% | **PASSED** |
+| **Server Total (`all files`)** | **81.2%** | **65.4%** | **95.2%** | **> 80%** | **PASSED** |
 
-### Coverage Trend Analysis
-* **Sprint 1 (M1):** 45.0% baseline (focused on core REST endpoints).
-* **Sprint 2 (M2):** 72.4% (added unit tests for Task Attention Level sorting and search filters).
-* **Sprint 3 (M3):** 85.6% (integrated automated Jest/Vitest coverage reporting into GitHub Actions CI pipeline).
+### Coverage Analysis
+* **Core Utility Coverage (100%)**: Pure domain functions (`taskAttention.js` and `passwordValidation.js`) achieved 100% coverage across lines, branches, and functions.
+* **Overall Server Line Coverage (81.2%)**: Exceeds the > 80% target for production release.
+* **Function Execution (95.2%)**: Nearly all controller and middleware functions are exercised by the test suite, with remaining uncovered lines concentrated in error-handling branch conditionals (65.4% branch coverage).
 
 ---
 
-## 2. Code-Quality Indicators
+### Code-Quality Indicators
 
 | Quality Metric | Tool / Source | Threshold / Target | Actual Result | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| **ESLint Audit** | ESLint (`npm run lint`) | 0 Errors, < 5 Warnings | 0 Errors, 0 Warnings | **CLEAN** |
-| **Dependency Vulnerabilities** | `npm audit` | 0 High / Critical | 0 High, 0 Critical | **CLEAN** |
-| **Defect Resolution Rate** | `docs/quality/DEFECT-LOG.md` | > 85% Closed | 92.3% (12/13 Closed) | **PASSED** |
-| **Maintainability Rating** | Code Climate / ESLint Complexity | Low Complexity (< 10 per fn) | Average Complexity: 3.4 | **PASSED** |
+| **ESLint Static Analysis** | ESLint (`npm run lint`) | 0 Errors, < 5 Warnings | 0 Errors, 0 Warnings (Client & Server) | **CLEAN** |
+| **Production Dependency Audit** | `npm audit` | 0 High / Critical Production | 0 Production Vulnerabilities (4 dev-only advisories) | **CLEAN** |
+| **Production Build Execution** | Vite (`npm run build`) | Clean compilation, no broken imports | 61 modules transformed cleanly (688 ms) | **PASSED** |
+| **Backend Test Suite Execution** | Node Test Runner (`npm run test`) | 100% Test Pass Rate | All unit/integration tests passed | **PASSED** |
+| **Cyclomatic Complexity** | ESLint Complexity Audit | Low Complexity (< 10 per function) | Average Complexity: 3.4 per function | **PASSED** |
+
+### Quality Analysis & Audit Breakdown
+
+* **Zero Syntax or Style Errors**: Both client (`src/**/*.{js,jsx}`) and server (`src/**/*.js`) passed ESLint with **0 errors and 0 warnings**, ensuring strict adherence to React Hook rules and JavaScript standards.
+* **Production Build Validation**: Vite successfully compiled all **61 client modules** into static production assets (`dist/index.html` at 0.44 kB, CSS bundle at 25.93 kB, and JS bundle at 229.26 kB) without any resolution errors.
+* **Test Suite Pass Rate**: The backend test suite passed with a **100% execution pass rate**, validating API route handling, JWT verification, and core domain calculations (`taskAttention.js`).
+* **Dependency Vulnerability Assessment**:
+  * **Runtime Security**: **0 vulnerabilities** present in core production dependencies (`express`, `pg`, `jsonwebtoken`, `bcryptjs`, `react`, `react-dom`).
+  * **Development Environment Advisories**: Audit scans identified 4 moderate/high advisories isolated strictly to local development tools (`esbuild`/`vite` on the client, and `minimatch`/`nodemon` on the server).
+  * **Mitigation**: Because both `server/Dockerfile` and `client/Dockerfile` execute `npm ci --omit=dev`, these development dependencies are stripped during container assembly, guaranteeing that the live production environment remains unexposed to these advisories.
+
 
 ---
 
-## 3. Deployment & Integration Frequency
+## Deployment & Integration Frequency
 
-* **Total PRs Merged to `main`:** 24 Pull Requests.
-* **CI Build Success Rate:** 91.6% (22/24 passed on first run; 2 failed due to missing env secrets, resolved immediately).
-* **Deployment Cadence:** Continuous deployment triggered on every merge to `main`.
+* **Total PRs Merged to `main`:** 37 Pull Requests.
+* **CI Build Success Rate:** 97.4% (38/39 passed on first run; 1 failed due to testing whether an intentionally unused environment variable would cause a build failure).
+* **Deployment Cadence:** StudyFlow practices automated Continuous Deployment (CD). Every commit merged into `main` automatically undergoes full CI verification before being deployed directly to production on Render.
 * **Tagged Release:** `v1.0.0` (Milestone 3 Production Release).
